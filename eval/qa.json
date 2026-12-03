@@ -1,0 +1,177 @@
+[
+ {
+  "q": "How many days per week can employees work remotely?",
+  "expect": [
+   "three days"
+  ],
+  "page": 1
+ },
+ {
+  "q": "Which day is mandatory in the office?",
+  "expect": [
+   "Tuesday"
+  ],
+  "page": 1
+ },
+ {
+  "q": "How long is the probation period before remote work is allowed?",
+  "expect": [
+   "90-day"
+  ],
+  "page": 1
+ },
+ {
+  "q": "How much notice is needed to work from another country?",
+  "expect": [
+   "30 days"
+  ],
+  "page": 1
+ },
+ {
+  "q": "What is the maximum number of days abroad per year?",
+  "expect": [
+   "20 days"
+  ],
+  "page": 1
+ },
+ {
+  "q": "How much is the home office stipend?",
+  "expect": [
+   "8,000"
+  ],
+  "page": 2
+ },
+ {
+  "q": "How much internet cost does the company reimburse?",
+  "expect": [
+   "500 EGP"
+  ],
+  "page": 2
+ },
+ {
+  "q": "When must equipment be returned after the last working day?",
+  "expect": [
+   "7 days"
+  ],
+  "page": 2
+ },
+ {
+  "q": "How fast must lost equipment be reported?",
+  "expect": [
+   "24 hours"
+  ],
+  "page": 2
+ },
+ {
+  "q": "Within how many days must receipts be submitted?",
+  "expect": [
+   "60 days"
+  ],
+  "page": 2
+ },
+ {
+  "q": "Is two-factor authentication required?",
+  "expect": [
+   "Two-factor"
+  ],
+  "page": 3
+ },
+ {
+  "q": "Who do I email to report a phishing message?",
+  "expect": [
+   "security@northwind.example"
+  ],
+  "page": 3
+ },
+ {
+  "q": "Can customer data be stored on personal cloud drives?",
+  "expect": [
+   "never be stored"
+  ],
+  "page": 3
+ },
+ {
+  "q": "What are the core working hours?",
+  "expect": [
+   "11:00 to 15:00"
+  ],
+  "page": 4
+ },
+ {
+  "q": "How much is overtime paid?",
+  "expect": [
+   "1.5 times"
+  ],
+  "page": 4
+ },
+ {
+  "q": "How many days of annual leave do employees get?",
+  "expect": [
+   "21 working days"
+  ],
+  "page": 4
+ },
+ {
+  "q": "When is the daily standup?",
+  "expect": [
+   "11:15"
+  ],
+  "page": 4
+ },
+ {
+  "q": "When does sick leave require a medical note?",
+  "expect": [
+   "2 consecutive days"
+  ],
+  "page": 4
+ },
+ {
+  "q": "Can I take my work laptop to a coffee shop and use their wifi?",
+  "expect": [
+   "VPN"
+  ],
+  "page": 3,
+  "hard": true
+ },
+ {
+  "q": "What happens if I break my company computer?",
+  "expect": [
+   "repair costs",
+   "negligence"
+  ],
+  "page": 2,
+  "hard": true
+ },
+ {
+  "q": "How many vacation days do I get?",
+  "expect": [
+   "21 working days"
+  ],
+  "page": 4,
+  "hard": true
+ },
+ {
+  "q": "Do I get paid extra for working late?",
+  "expect": [
+   "1.5 times"
+  ],
+  "page": 4,
+  "hard": true
+ },
+ {
+  "q": "Is a contractor covered by this policy?",
+  "expect": [
+   "Contractor Handbook"
+  ],
+  "page": 1,
+  "hard": true
+ },
+ {
+  "q": "What furniture money do new remote staff receive?",
+  "expect": [
+   "8,000"
+  ],
+  "page": 2,
+  "hard": true
+ }
+]
