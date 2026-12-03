@@ -4,6 +4,19 @@ Upload PDFs (or text files), ask questions in plain language, and get an answer 
 
 ![Chat with citations](docs/chat.png)
 
+## Live demo (browser-only)
+
+**https://mariam899776.github.io/askdocs/**
+
+GitHub Pages only serves static files, so the demo is a port of the engine to JavaScript that runs entirely in your browser:
+PDF text is extracted with pdf.js, indexed with the same BM25 ranking and synonym table as the backend, and stored in `localStorage`.
+Nothing is uploaded anywhere. Build it with `cd frontend && npm run build:demo`.
+
+- Same retrieval and answer code as the backend (`frontend/src/engine/`), checked by `npm run eval` in `frontend/`:
+  hit@1 96%, hit@3 100%, page@1 100%, answer 96%, abstain 6/6 (same as the Python numbers).
+- Limits: stored data lives in your browser (about 5 MB), scanned PDFs without a text layer cannot be read, and there is no LLM mode.
+- Admin: the demo has no server, so `/#/admin` shows local-only stats with a "Clear my data" button. The password-protected, multi-visitor admin lives in the full app (see below).
+
 ## Why this project
 
 Most "chat with your PDF" demos are a thin wrapper around a paid LLM API. AskDocs is built the other way round: the **retrieval engine is written from scratch and runs with no API key and no cost**, and an LLM is an optional upgrade on top. That makes the interesting engineering visible and measurable.

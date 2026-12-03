@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { api, isStatic } from './api.js'
 
 const KEY = 'askdocs_admin'
 async function call(path, opts = {}) {
@@ -104,7 +105,40 @@ function Dashboard({ onLogout }) {
   )
 }
 
+function LocalAdmin() {
+  const [s, setS] = useState(api.localStats())
+  const reset = () => { if (confirm('Delete all documents and history stored in this browser?')) { api.clearAll(); setS(api.localStats()) } }
+  const rate = s.questions ? Math.round((s.answered / s.questions) * 100) : 0
+  return (
+    <div className="admin">
+      <header className="admin-top">
+        <div><b>AskDocs admin (browser demo)</b><small>This demo has no server, so this page shows what is stored on this device only.</small></div>
+        <div className="admin-actions"><a className="ghost" href="#/">Open app</a><button className="ghost" onClick={reset}>Clear my data</button></div>
+      </header>
+      <section className="note">
+        The full app (FastAPI + SQLite) has a password-protected admin dashboard with usage across all visitors, refused questions, and visitor data deletion.
+        Its password is chosen by whoever opens it first, so it cannot ship in a public demo. See the repository README for screenshots and how to run it.
+      </section>
+      <div className="stats">
+        <Stat label="Documents" value={s.documents} hint={`${s.pages} pages`} />
+        <Stat label="Questions" value={s.questions} />
+        <Stat label="Answered" value={rate + '%'} hint={`${s.refused} refused`} />
+        <Stat label="Avg latency" value={s.avg_latency_ms + ' ms'} />
+      </div>
+      <div className="admin-grid">
+        <section><h3>Questions it could not answer</h3>
+          {s.unanswered.length === 0 ? <p className="dim">None yet.</p> : <table><tbody>{s.unanswered.map((u, i) => <tr key={i}><td>{u.question}</td><td>{when(u.created_at)}</td></tr>)}</tbody></table>}
+        </section>
+        <section><h3>Recent questions</h3>
+          <table><tbody>{s.recent.map((r, i) => <tr key={i}><td>{r.question}</td><td><span className={'tag ' + (r.mode === 'none' ? 'bad' : 'good')}>{r.mode === 'none' ? 'refused' : 'answered'}</span></td><td>{r.latency_ms} ms</td></tr>)}</tbody></table>
+        </section>
+      </div>
+    </div>
+  )
+}
+
 export default function Admin() {
+  if (isStatic) return <div className="admin-page"><LocalAdmin /></div>
   const [authed, setAuthed] = useState(!!sessionStorage.getItem(KEY))
   return (
     <div className="admin-page">

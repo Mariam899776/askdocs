@@ -167,8 +167,8 @@ function Chat() {
         <button className="ghost" onClick={loadSample}>Load sample document</button>
         <div className="foot">
           <span className={'dot ' + mode} />
-          {mode === 'llm' ? 'LLM answers + citations' : 'Local extractive mode: no data leaves the server'}
-          <br />Your files are private to this browser and auto-delete after 24 h. <a className="link" href="#/admin">Admin</a>
+          {mode === 'llm' ? 'LLM answers + citations' : mode === 'browser' ? 'Runs entirely in your browser: nothing is uploaded' : 'Local extractive mode: no data leaves the server'}
+          <br />{mode === 'browser' ? 'Files stay on this device.' : 'Your files are private to this browser and auto-delete after 24 h.'} <a className="link" href="#/admin">Admin</a>
         </div>
       </aside>
 

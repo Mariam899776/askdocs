@@ -6,3 +6,5 @@ __pycache__/
 *.db-shm
 backend/static/
 .pytest_cache/
+frontend/eval/.bundle.mjs
+frontend/dist-demo

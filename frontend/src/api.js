@@ -1,3 +1,5 @@
+import { api as staticApi } from './api.static.js'
+
 // Each browser gets a private workspace id; documents and history are scoped to it on the server.
 function workspaceId() {
   let id = localStorage.getItem('askdocs_ws')
@@ -19,7 +21,7 @@ async function call(path, opts = {}) {
   return data
 }
 
-export const api = {
+const serverApi = {
   health: () => call('/health'),
   docs: () => call('/documents'),
   upload: (file) => {
@@ -32,3 +34,6 @@ export const api = {
   ask: (question, document_ids) =>
     call('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, document_ids }) }),
 }
+
+export const api = import.meta.env.VITE_STATIC ? staticApi : serverApi
+export const isStatic = !!import.meta.env.VITE_STATIC

@@ -1,0 +1,294 @@
+{
+"stopwords": [
+"a",
+"about",
+"allowed",
+"also",
+"an",
+"and",
+"are",
+"as",
+"at",
+"be",
+"but",
+"by",
+"can",
+"could",
+"did",
+"do",
+"does",
+"for",
+"from",
+"get",
+"give",
+"happen",
+"happens",
+"has",
+"have",
+"he",
+"her",
+"his",
+"how",
+"i",
+"if",
+"in",
+"into",
+"is",
+"it",
+"its",
+"just",
+"long",
+"many",
+"may",
+"much",
+"must",
+"need",
+"needed",
+"no",
+"not",
+"of",
+"on",
+"or",
+"our",
+"she",
+"should",
+"so",
+"take",
+"than",
+"that",
+"the",
+"their",
+"them",
+"then",
+"there",
+"these",
+"they",
+"this",
+"those",
+"to",
+"very",
+"was",
+"we",
+"were",
+"what",
+"when",
+"where",
+"which",
+"who",
+"why",
+"will",
+"with",
+"would",
+"yes",
+"you",
+"your",
+"أن",
+"أو",
+"أين",
+"إلى",
+"التي",
+"الذي",
+"الى",
+"ان",
+"او",
+"اين",
+"ذلك",
+"على",
+"عن",
+"في",
+"كان",
+"كانت",
+"كيف",
+"ما",
+"ماذا",
+"متى",
+"مع",
+"من",
+"هذا",
+"هذه",
+"هل",
+"هو",
+"هي",
+"و",
+"يكون"
+],
+"synonyms": {
+"vacation": [
+"leave",
+"holiday"
+],
+"holiday": [
+"leave",
+"vacation"
+],
+"pto": [
+"leave"
+],
+"off": [
+"leave"
+],
+"computer": [
+"laptop",
+"equip",
+"devic"
+],
+"laptop": [
+"computer",
+"equip",
+"devic"
+],
+"pc": [
+"laptop",
+"equip"
+],
+"break": [
+"damag",
+"repair"
+],
+"broke": [
+"damag",
+"repair"
+],
+"broken": [
+"damag",
+"repair"
+],
+"fix": [
+"repair"
+],
+"late": [
+"overtim"
+],
+"extra": [
+"overtim",
+"additional"
+],
+"overtim": [
+"late"
+],
+"wifi": [
+"vpn",
+"network"
+],
+"internet": [
+"wifi",
+"network"
+],
+"cafe": [
+"public"
+],
+"coffe": [
+"public"
+],
+"furnitur": [
+"desk",
+"chair",
+"stipend"
+],
+"desk": [
+"stipend"
+],
+"chair": [
+"stipend"
+],
+"money": [
+"stipend",
+"reimburs",
+"cost",
+"paid"
+],
+"pay": [
+"paid",
+"salary",
+"rate"
+],
+"salary": [
+"paid",
+"rate"
+],
+"cost": [
+"price",
+"fee",
+"reimburs"
+],
+"refund": [
+"reimburs",
+"return"
+],
+"fire": [
+"terminat",
+"disciplinary"
+],
+"quit": [
+"resign",
+"notic"
+],
+"sick": [
+"medical",
+"illness"
+],
+"boss": [
+"manager"
+],
+"staff": [
+"employe"
+],
+"worker": [
+"employe"
+],
+"peopl": [
+"employe"
+],
+"hour": [
+"time",
+"schedul"
+],
+"schedul": [
+"hour",
+"time"
+],
+"meet": [
+"standup",
+"meet"
+],
+"notic": [
+"advanc",
+"request"
+],
+"fast": [
+"hour",
+"within"
+],
+"quickly": [
+"within",
+"hour"
+],
+"soon": [
+"within"
+],
+"abroad": [
+"country",
+"oversea"
+],
+"oversea": [
+"abroad",
+"country"
+],
+"travel": [
+"abroad",
+"country"
+],
+"password": [
+"credential",
+"authentication"
+],
+"hack": [
+"security",
+"incident"
+],
+"phish": [
+"security",
+"incident"
+]
+}
+}
