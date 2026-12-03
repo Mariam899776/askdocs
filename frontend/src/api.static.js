@@ -13,23 +13,27 @@ function save() {
 let pdfjsPromise
 async function pdfjs() {
   pdfjsPromise ||= (async () => {
-    const lib = await import('pdfjs-dist')
-    const worker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default
+    const lib = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const worker = (await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')).default
     lib.GlobalWorkerOptions.workerSrc = worker
     return lib
   })()
   return pdfjsPromise
 }
 
-async function addFile(name, data) {
+async function addFile(name, data, type = '') {
   if (data.byteLength > LIMITS.maxBytes) throw new Error(`File too large (max ${LIMITS.maxBytes / 1048576} MB).`)
   if (!data.byteLength) throw new Error('The file is empty.')
   if (state.docs.length >= LIMITS.maxDocs) throw new Error(`Document limit reached (${LIMITS.maxDocs}). Delete one first.`)
-  const lower = name.toLowerCase()
+  const lower = (name || '').toLowerCase()
+  // Phones often hand over files with no extension or no mime type (Drive, WhatsApp, Files app), so sniff the content.
+  const head = new TextDecoder('latin1').decode(new Uint8Array(data.slice(0, 1024)))
+  const isPdf = head.includes('%PDF-') || lower.endsWith('.pdf') || type === 'application/pdf'
+  const isText = /\.(txt|md|markdown|text)$/.test(lower) || type.startsWith('text/')
   let pages
   try {
-    if (lower.endsWith('.pdf')) pages = await pdfPages(await pdfjs(), data)
-    else if (lower.endsWith('.txt') || lower.endsWith('.md')) pages = textPages(new TextDecoder().decode(data))
+    if (isPdf) pages = await pdfPages(await pdfjs(), data)
+    else if (isText) pages = textPages(new TextDecoder().decode(data))
     else throw new IngestError('Unsupported file type. Upload a PDF, .txt or .md file.')
   } catch (e) { throw new Error(e.message) }
   let chunks
@@ -45,7 +49,7 @@ const publicDoc = ({ rows, ...d }) => d
 export const api = {
   health: async () => ({ status: 'ok', mode: 'browser' }),
   docs: async () => ({ documents: state.docs.map(publicDoc), limits: { max_docs: LIMITS.maxDocs, max_mb: LIMITS.maxBytes / 1048576 } }),
-  upload: async (file) => publicDoc(await addFile(file.name, await file.arrayBuffer())),
+  upload: async (file) => publicDoc(await addFile(file.name || 'document.pdf', await file.arrayBuffer(), file.type || '')),
   sample: async () => {
     if (state.docs.some((d) => d.name === 'remote-work-policy.pdf')) throw new Error('Sample document is already loaded.')
     const res = await fetch(new URL('remote-work-policy.pdf', document.baseURI))

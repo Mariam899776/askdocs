@@ -10,10 +10,23 @@ export const CHUNK_OVERLAP = 25
 
 export function normalize(s) {
   return s.normalize('NFKC').toLowerCase().replace(ARABIC_MARKS, '')
-    .replace(/أ/g, 'ا').replace(/إ/g, 'ا').replace(/آ/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/أ/g, 'ا').replace(/إ/g, 'ا').replace(/آ/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ا{2,}/g, 'ا')
+}
+
+const ARABIC = /[\u0600-\u06FF]/
+function stemAr(w) {
+  for (const pre of ['وال', 'بال', 'كال', 'فال', 'لل', 'ال']) {
+    if (w.startsWith(pre) && w.length - pre.length >= 3) { w = w.slice(pre.length); break }
+  }
+  for (const suf of ['ات', 'ين', 'ون', 'ان', 'ها', 'ه', 'ي', 'ا']) {
+    if (w.endsWith(suf) && w.length - suf.length >= 3) { w = w.slice(0, -suf.length); break }
+  }
+  if (w.startsWith('ا') && w.length > 3) w = w.slice(1)
+  return w
 }
 
 export function stem(w) {
+  if (ARABIC.test(w)) return stemAr(w)
   if (w.length > 8 && w.endsWith('ment')) return w.slice(0, -4)
   if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y'
   if (w.length > 5 && w.endsWith('ing')) return w.slice(0, -3)

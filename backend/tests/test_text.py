@@ -28,3 +28,9 @@ def test_chunks_overlap_and_cover_everything():
 
 def test_short_text_single_chunk():
     assert len(chunk_page("Hello there world. Another short one here.")) == 1
+
+
+def test_arabic_stemming_matches_forms():
+    from app.text import tokenize
+    assert tokenize("الإجازات") == tokenize("اجازة")
+    assert tokenize("كم يوم") == ["يوم"]

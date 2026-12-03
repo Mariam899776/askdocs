@@ -14,6 +14,7 @@ Nothing is uploaded anywhere. Build it with `cd frontend && npm run build:demo`.
 
 - Same retrieval and answer code as the backend (`frontend/src/engine/`), checked by `npm run eval` in `frontend/`:
   hit@1 96%, hit@3 100%, page@1 100%, answer 96%, abstain 6/6 (same as the Python numbers).
+- Works on phones and older Safari (legacy pdf.js build), accepts PDFs with no extension or mime type, and reads Arabic PDFs (including glyph-by-glyph ones) with a light Arabic stemmer.
 - Limits: stored data lives in your browser (about 5 MB), scanned PDFs without a text layer cannot be read, and there is no LLM mode.
 - Admin: the demo has no server, so `/#/admin` shows local-only stats with a "Clear my data" button. The password-protected, multi-visitor admin lives in the full app (see below).
 

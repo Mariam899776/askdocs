@@ -8,7 +8,7 @@ STOPWORDS = set("""
 a an and are as at be by for from has have how i in is it its of on or that the their this to was were what when where which who why will with
 long much many get need needed allowed happen happens take give may must also very just
 do does did can could should would about into than then there these those you your we our they them he she his her not no yes if but so
-في من على الى إلى عن مع هو هي هذا هذه ذلك التي الذي ما ماذا كيف متى اين أين هل و او أو ان أن كان كانت يكون
+في من على الى إلى عن مع هو هي هذا هذه ذلك التي الذي ما ماذا كيف متى اين أين هل و او أو ان أن كان كانت يكون كم متي يتم لماذا الي اين عند هل لدي لدى كل
 """.split())
 
 _WORD = re.compile(r"[\w]+", re.UNICODE)
@@ -19,11 +19,31 @@ def normalize(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).lower()
     s = _ARABIC_MARKS.sub("", s)
     s = s.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
-    return s
+    return re.sub("ا{2,}", "ا", s)  # some PDF generators emit lam-alef ligatures as a doubled alef
+
+
+_ARABIC = re.compile("[\u0600-\u06FF]")
+
+
+def _stem_ar(w: str) -> str:
+    """Light Arabic stemmer: drops the definite article, common plural/gender endings and a leading alef."""
+    for pre in ("وال", "بال", "كال", "فال", "لل", "ال"):
+        if w.startswith(pre) and len(w) - len(pre) >= 3:
+            w = w[len(pre):]
+            break
+    for suf in ("ات", "ين", "ون", "ان", "ها", "ه", "ي", "ا"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            w = w[: -len(suf)]
+            break
+    if w.startswith("ا") and len(w) > 3:
+        w = w[1:]
+    return w
 
 
 def stem(w: str) -> str:
     """Very small suffix stripper so 'policies'/'policy', 'days'/'day' match."""
+    if _ARABIC.search(w):
+        return _stem_ar(w)
     if len(w) > 8 and w.endswith("ment"):
         return w[:-4]
     if len(w) > 4 and w.endswith("ies"):

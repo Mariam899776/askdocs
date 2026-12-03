@@ -36,14 +36,14 @@ function Answer({ text, sources, onCite }) {
 
 function Message({ m }) {
   const [open, setOpen] = useState(null)
-  if (m.role === 'user') return <div className="msg user"><div className="bubble">{m.text}</div></div>
-  if (m.error) return <div className="msg bot"><div className="bubble error">{m.text}</div></div>
+  if (m.role === 'user') return <div className="msg user"><div className="bubble" dir="auto">{m.text}</div></div>
+  if (m.error) return <div className="msg bot"><div className="bubble error" dir="auto">{m.text}</div></div>
   const found = m.mode !== 'none'
   return (
     <div className="msg bot">
       <div className="avatar">A</div>
       <div className="bot-body">
-        <div className={'bubble' + (found ? '' : ' muted')}>
+        <div className={'bubble' + (found ? '' : ' muted')} dir="auto">
           <Answer text={m.text} sources={m.sources} onCite={(n) => setOpen(open === n ? null : n)} />
           {found && (
             <div className="meta">
@@ -95,7 +95,7 @@ function Chat() {
   const fileRef = useRef()
   const endRef = useRef()
 
-  const flash = (t) => { setToast(t); setTimeout(() => setToast(''), 4000) }
+  const flash = (t, ok = false) => { setToast({ t, ok }); setTimeout(() => setToast(''), ok ? 3500 : 7000) }
   const refresh = async () => { const d = await api.docs(); setDocs(d.documents); setLimits(d.limits) }
 
   useEffect(() => { refresh().catch((e) => flash(e.message)); api.health().then((h) => setMode(h.mode)).catch(() => {}) }, [])
@@ -104,13 +104,13 @@ function Chat() {
   async function upload(files) {
     for (const f of files) {
       setUploading(true)
-      try { await api.upload(f); await refresh() } catch (e) { flash(`${f.name}: ${e.message}`) }
+      try { await api.upload(f); await refresh(); flash(`Added ${f.name}`, true); setSidebar(false) } catch (e) { flash(`${f.name}: ${e.message}`) }
     }
     setUploading(false)
   }
 
   async function loadSample() {
-    try { await api.sample(); await refresh() } catch (e) { flash(e.message) }
+    try { await api.sample(); await refresh(); flash('Sample document added', true) } catch (e) { flash(e.message) }
   }
 
   async function remove(id) {
@@ -145,7 +145,7 @@ function Chat() {
           onDrop={(e) => { e.preventDefault(); setDrag(false); upload([...e.dataTransfer.files]) }}
           role="button" tabIndex={0}
         >
-          <input ref={fileRef} type="file" accept=".pdf,.txt,.md" multiple hidden onChange={(e) => { upload([...e.target.files]); e.target.value = '' }} />
+          <input ref={fileRef} type="file" accept="application/pdf,.pdf,text/plain,.txt,.md,text/markdown" multiple hidden onChange={(e) => { const fl = Array.from(e.target.files || []); upload(fl); e.target.value = '' }} />
           <div className="drop-icon">{uploading ? '…' : '↑'}</div>
           <div>{uploading ? 'Reading document…' : 'Drop PDF, TXT or MD'}</div>
           <small>up to {limits.max_mb} MB · {limits.max_docs} files</small>
@@ -175,6 +175,7 @@ function Chat() {
       <main className="main">
         <header className="top">
           <button className="menu" onClick={() => setSidebar(!sidebar)} aria-label="Toggle documents">☰</button>
+          <button className="menu" onClick={() => fileRef.current.click()} aria-label="Upload a file" title="Upload a file">＋</button>
           <div><b>{scope ? docs.find((d) => d.id === scope)?.name : 'All documents'}</b><small>{docs.length} loaded</small></div>
         </header>
         <div className="chat">
@@ -199,7 +200,7 @@ function Chat() {
           <button className="send" disabled={empty || busy || q.trim().length < 2}>Ask</button>
         </form>
       </main>
-      {toast && <div className="toast" role="alert">{toast}</div>}
+      {toast && <div className={"toast" + (toast.ok ? " ok" : "")} role="alert">{toast.t}</div>}
     </div>
   )
 }

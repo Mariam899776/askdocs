@@ -6,6 +6,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
   base: './',
-  build: mode === 'demo' ? { outDir: 'dist-demo', emptyOutDir: true } : { outDir: '../backend/static', emptyOutDir: true },
+  build: mode === 'demo' ? { outDir: 'dist-demo', emptyOutDir: true, target: 'es2017' } : { outDir: '../backend/static', emptyOutDir: true },
   server: { proxy: { '/api': 'http://localhost:8000' } },
 }))
