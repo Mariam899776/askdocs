@@ -81,3 +81,21 @@ mark{background:#7c5cf044;color:#fff;border-radius:4px;padding:0 2px}
  .menu{display:block}.chat{padding:16px}.top{padding:12px 16px}.composer{padding:12px 16px 18px}
  .welcome h1{font-size:23px}
 }
+.admin-page{min-height:100%;overflow:auto;padding:24px}
+.admin-card{max-width:380px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.admin-card h2{margin:4px 0}.admin-card input{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;outline:none}
+.admin-card input:focus{border-color:var(--mauve)}.admin-card .primary{margin-top:4px}
+.big-logo.small{width:48px;height:48px;font-size:24px;border-radius:14px;margin:0 auto}
+.dim{color:var(--dim);margin:0;font-size:14px}.form-err{background:#2a1215;border:1px solid #7f1d1d;color:#fca5a5;padding:8px 12px;border-radius:10px;font-size:14px}
+.admin{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-top div:first-child{display:flex;flex-direction:column}.admin-actions{display:flex;gap:8px}.admin-actions .ghost{padding:8px 14px;text-decoration:none;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.stat b{font-size:26px;letter-spacing:-.02em}.stat span{color:var(--dim);font-size:13px}.stat small{margin-top:4px}
+.admin section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto}
+.admin h3{margin:0 0 10px;font-size:15px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--dim);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #1d1d2c;vertical-align:top}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px}.tag.good{background:#14301f;color:var(--ok)}.tag.bad{background:#3a2a10;color:var(--warn)}
+@media(max-width:820px){.admin-grid{grid-template-columns:1fr}.admin-page{padding:14px}}

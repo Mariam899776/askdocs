@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS history (
   id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, question TEXT NOT NULL,
   answer TEXT NOT NULL, mode TEXT NOT NULL, confidence REAL NOT NULL, created_at REAL NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_hist_ws ON history(workspace_id);
+CREATE TABLE IF NOT EXISTS admin (
+  id INTEGER PRIMARY KEY CHECK (id = 1), salt TEXT NOT NULL, pw_hash TEXT NOT NULL, created_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY, created_at REAL NOT NULL);
 """
 
 
@@ -36,6 +39,9 @@ def init(path: str = None):
         _conn.execute("PRAGMA foreign_keys=ON")
         _conn.execute("PRAGMA journal_mode=WAL")
         _conn.executescript(SCHEMA)
+        cols = [r[1] for r in _conn.execute("PRAGMA table_info(history)")]
+        if "latency_ms" not in cols:
+            _conn.execute("ALTER TABLE history ADD COLUMN latency_ms REAL NOT NULL DEFAULT 0")
         _conn.commit()
 
 

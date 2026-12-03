@@ -16,6 +16,8 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "LLM_API_KEY", "")
     db.init(str(tmp_path / "t.db"))
     main.limiter._hits.clear()
+    from app import admin
+    admin.login_limiter._hits.clear()
     with TestClient(main.app) as c:
         yield c
 

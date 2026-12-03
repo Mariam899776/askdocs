@@ -36,7 +36,7 @@ Most "chat with your PDF" demos are a thin wrapper around a paid LLM API. AskDoc
 | Frontend | React 18 + Vite, hand-written CSS, responsive |
 | Backend | Python, FastAPI, SQLite |
 | Retrieval | BM25 implemented in ~60 lines (`backend/app/search.py`) |
-| Tests / CI | pytest (20 tests), evaluation script, GitHub Actions |
+| Tests / CI | pytest (26 tests), evaluation script, GitHub Actions |
 | Deploy | Single Dockerfile (builds the frontend, serves it from FastAPI) |
 
 ## Run it
@@ -59,10 +59,18 @@ Docker: `docker build -t askdocs . && docker run -p 8000:8000 askdocs`
 Optional LLM mode (any OpenAI-compatible endpoint):
 `LLM_API_KEY=... LLM_MODEL=gpt-4o-mini LLM_BASE_URL=https://api.openai.com/v1`
 
+## Admin page
+
+Open `/#/admin`. On the **first visit, the password you type becomes the admin password** (stored as a salted PBKDF2 hash; the setup endpoint closes itself afterwards, so nobody can take over later). Login is rate limited and uses a 12-hour session token.
+
+The dashboard shows visitors, documents, questions per day, answer vs refusal rate, average latency and confidence, the **questions the system could not answer** (what documents your users are missing), recent questions, and lets you delete a visitor's data. It never shows document text.
+
+![Admin dashboard](docs/admin.png)
+
 ## Tests and evaluation
 
 ```bash
-cd backend && pip install -r requirements-dev.txt && python -m pytest -q tests   # 20 passed
+cd backend && pip install -r requirements-dev.txt && python -m pytest -q tests   # 26 passed
 python eval/run_eval.py
 ```
 
@@ -97,5 +105,7 @@ Median query time is a few milliseconds for a 4-page document.
 | POST | `/api/ask` | `{question, document_ids?}` -> answer, confidence, sources |
 | POST | `/api/samples` | load the sample policy |
 | GET | `/api/history` | recent questions |
+| POST | `/api/admin/setup`, `/api/admin/login` | first-run password, then login (admin only below) |
+| GET | `/api/admin/stats` | usage and quality dashboard data |
 
 Each browser sends a random `X-Workspace` id; documents and history are scoped to it.

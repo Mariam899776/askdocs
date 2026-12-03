@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
+import Admin from './Admin.jsx'
 
 const SUGGESTIONS = [
   'How much is the home office stipend?',
@@ -73,6 +74,13 @@ function Message({ m }) {
 }
 
 export default function App() {
+  const [route, setRoute] = useState(window.location.hash)
+  useEffect(() => { const f = () => setRoute(window.location.hash); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f) }, [])
+  if (route.startsWith('#/admin')) return <Admin />
+  return <Chat />
+}
+
+function Chat() {
   const [docs, setDocs] = useState([])
   const [limits, setLimits] = useState({ max_docs: 6, max_mb: 5 })
   const [mode, setMode] = useState('extractive')
@@ -160,7 +168,7 @@ export default function App() {
         <div className="foot">
           <span className={'dot ' + mode} />
           {mode === 'llm' ? 'LLM answers + citations' : 'Local extractive mode: no data leaves the server'}
-          <br />Your files are private to this browser and auto-delete after 24 h.
+          <br />Your files are private to this browser and auto-delete after 24 h. <a className="link" href="#/admin">Admin</a>
         </div>
       </aside>
 

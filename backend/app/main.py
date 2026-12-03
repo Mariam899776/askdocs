@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import admin as admin_mod
 from . import answer as answer_mod
 from . import config, db, ingest, search
 from .ratelimit import RateLimiter
@@ -21,6 +22,7 @@ async def lifespan(_app):
 
 app = FastAPI(title="AskDocs API", version="1.0.0", lifespan=lifespan)
 limiter = RateLimiter()
+app.include_router(admin_mod.router)
 WS_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 SAMPLE_DIR = os.path.join(os.path.dirname(__file__), "..", "samples")
 
@@ -117,10 +119,10 @@ def ask(body: AskBody, request: Request, x_workspace: str | None = Header(None))
     if mode == "none":
         sources = sources if hits else []
     with db.tx() as c:
-        c.execute("INSERT INTO history(workspace_id,question,answer,mode,confidence,created_at) VALUES(?,?,?,?,?,?)",
-                  (ws, body.question, text, mode, conf, time.time()))
-    return {"answer": text, "mode": mode, "confidence": conf, "sources": sources,
-            "latency_ms": round((time.perf_counter() - t0) * 1000, 1)}
+        latency = round((time.perf_counter() - t0) * 1000, 1)
+        c.execute("INSERT INTO history(workspace_id,question,answer,mode,confidence,created_at,latency_ms) VALUES(?,?,?,?,?,?,?)",
+                  (ws, body.question, text, mode, conf, time.time(), latency))
+    return {"answer": text, "mode": mode, "confidence": conf, "sources": sources, "latency_ms": latency}
 
 
 @app.get("/api/history")
