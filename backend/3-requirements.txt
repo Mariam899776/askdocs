@@ -1,0 +1,4 @@
+fastapi>=0.110,<0.130
+uvicorn>=0.29
+python-multipart>=0.0.9
+pypdf>=4.0
