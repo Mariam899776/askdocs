@@ -6,7 +6,7 @@ Upload PDFs (or text files), ask questions in plain language, and get an answer 
 
 ## Live demo (browser-only)
 
-**https://mariam899776.github.io/askdocs/**
+**https://mariam899776.github.io/pdf-question-answering/**
 
 GitHub Pages only serves static files, so the demo is a port of the engine to JavaScript that runs entirely in your browser:
 PDF text is extracted with pdf.js, indexed with the same BM25 ranking and synonym table as the backend, and stored in `localStorage`.
